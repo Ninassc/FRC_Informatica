@@ -1,0 +1,569 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+:root {
+    --verde-principal: #9AFF01;
+    --cinza-preto: #1E1E1E;
+    --preto-fonte: #000000;
+    --off-white: #F0EEE9;
+}
+
+/* GRIFT REGULAR */
+@font-face {
+    font-family: "Grift";
+    src: url("./fonts/Grift-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* GRIFT SEMIBOLD */
+@font-face {
+    font-family: "Grift";
+    src: url("./fonts/Grift-SemiBold.otf") format("opentype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* GRIFT BOLD */
+@font-face {
+    font-family: "Grift";
+    src: url("./fonts/Grift-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* GRIFT BLACK */
+@font-face {
+    font-family: "Grift";
+    src: url("./fonts/Grift-Black.otf") format("opentype");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* HALFRE REGULAR */
+@font-face {
+    font-family: "Halfre";
+    src: url("./fonts/Halfre.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* HALFRE VARIAÇÃO 0 (pode usar como bold ou alt) */
+@font-face {
+    font-family: "Halfre";
+    src: url("./fonts/Halfre_0.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+.home {
+    background-color: var(--cinza-preto);
+    font-family: "Grift";
+    font-weight: 700;
+    font-size: 16px;
+    min-height: 102vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* importante */
+}
+
+/* overlay escurecendo só o fundo */
+.home::after {
+    content: "";
+    position: fixed; /* cobre a tela toda */
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 2; /* abaixo do menu */
+}
+
+/* quando o menu abre */
+.home.homeMenuOpen::after {
+    opacity: 1;
+    pointer-events: none;
+}
+
+header {
+    width: 100%;
+    min-height: 12vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+nav {
+    position: fixed;
+    width: 85%;
+    min-height: 12vh;
+    background-color: rgba(154, 255, 1, 0.8);
+    border-radius: 0 0 50px 50px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.content-header {
+    display: flex;
+    width: 70%;
+    justify-content: center;
+    border: solid 1.5px;
+    border-radius: 20px;
+    align-items: center;
+    padding-top: 5px;
+    padding-bottom: 5px;
+    position: relative;
+    height: 4vh;
+}
+
+.links-header {
+    width: 60%;
+    display: flex;
+    justify-content: space-around;
+    position: absolute;
+    left: 20px;
+}
+
+.links-header a {
+    text-decoration: none;
+    color: var(--preto-fonte);
+}
+
+.telefone-header {
+    width: 200px;
+    display: flex;
+    align-items: center;
+    border: solid 1.5px var(--preto-fonte);
+    justify-content: space-around;
+    border-radius: 20px;
+    color: var(--preto-fonte);
+    position: absolute;
+    right: 0;
+    height: 100%;
+    padding: 5px;
+    background-color: var(--off-white);
+    text-decoration: none;
+}
+
+.menu {
+    height: 100vh;
+    background-color: var(--cinza-preto);
+    position:fixed;
+    z-index: 3;
+    right: 0;
+    width: 40%;
+    border-left: solid 3px var(--verde-principal);
+    flex-direction: column;
+    display: none;
+}
+
+.menu.ativo {
+    display: flex;
+}
+
+.fechar {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    cursor: pointer;
+}
+
+.fechar svg {
+    color: var(--off-white);
+    width: 20px;
+    height: 20px;
+}
+
+.links-menu {
+    height: 40%;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    padding-left: 20px;
+    justify-content: space-around;
+}
+
+.links-menu a {
+    text-decoration: none;
+    color: var(--off-white);
+    font-weight: 900;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.links-menu a:hover {
+    color: var(--verde-principal);
+}
+
+.telefone-menu {
+    width: 85%;
+    display: flex;
+    align-items: center;
+    border: solid 1.5px var(--preto-fonte);
+    gap: 20px;
+    border-radius: 10px;
+    color: var(--preto-fonte);
+    padding: 10px;
+    background-color: var(--verde-principal);
+    text-decoration: none;
+    margin-top: 10px;
+    margin-left: 20px;
+    margin-right: 20px;
+    font-size: clamp(10px, 2vw, 16px);
+}
+
+.telefone-menu svg {
+    margin-left: 5px;
+    max-width: 20px;
+}
+
+/* Home */
+.sectionHome {
+    min-height: 57vh;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    width: 85%;
+}
+
+.gridHome1 {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+}
+
+.titleHome {
+    width: 90%;
+    height: 15vh;
+}
+
+.titleHome h1 {
+    font-weight: 900;
+    font-size: clamp(30px, 3vw, 80px);
+}
+
+.h1-branco {
+    color: var(--off-white);
+}
+
+.h1-verde {
+    color: var(--verde-principal);
+}
+
+.pHome {
+    width: 90%;
+}
+
+.pHome p {
+    font-weight: 600;
+    font-size: clamp(15px, 1.8vw, 20px);
+    width: 80%;
+    color: var(--off-white);
+}
+
+.btnHome {
+    display: flex;
+    width: 90%;
+    gap: 10%;
+}
+
+.btnHome a {
+    padding: 12px 70px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    position: relative;
+    transition: all .3s ease;
+    overflow: hidden;
+}
+
+.btn-servicos {
+    background-color: var(--verde-principal);
+    color: var(--preto-fonte);
+}
+
+.btn-servicos::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+    );
+    transition: .45s ease;
+}
+
+.btn-servicos:hover::after {
+    left: 100%;
+}
+
+.btn-servicos:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 18px var(--verde-principal);
+}
+
+.btn-contato {
+    background-color: var(--preto-fonte);
+    color: var(--off-white);
+    border: 2px solid transparent;
+}
+
+.btn-contato::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50px;
+    padding: 2px;
+    background: linear-gradient(90deg, var(--verde-principal), transparent);
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) padding-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .3s ease, transform .3s ease;
+}
+
+.btn-contato:hover::before {
+    opacity: 1;
+    transform: scale(1.08);
+}
+
+.btn-contato:hover {
+    transform: translateY(-3px);
+    background-color: #0d0d0d;
+    box-shadow: 0 0 20px var(--verde-principal);
+}
+
+
+.gridHome2 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.fundoHome img {
+    width: 65%;
+    min-width: 400px;
+}
+
+.fundoHome {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cards {
+    width: 90%;
+    min-height: 31vh;
+    display: flex;
+    justify-content: space-around;
+}
+
+.card {
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-end;
+    transition: 0.4s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.imagem-card {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.imagem-card img {
+    width: 95%;
+}
+
+.content-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    justify-content: center;
+    height: 100%;
+}
+
+.ajuste {
+    width: 95%;
+}
+
+.ajuste h3 {
+    font-size: 20px;
+    font-weight: 900;
+    width: 50%;
+}
+
+.content-card p {
+    width: 95%;
+}
+
+.content-card img {
+    width: 80%;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+
+.button-menu {
+    display: none;
+}
+
+
+@media (max-width: 1100px) {
+    .home {
+        gap: 30px;
+    }
+
+    .content-header {
+        display: none;
+    }
+
+    .button-menu {
+        display: flex;
+        cursor: pointer;
+    }
+
+    .button-menu svg {
+        width: 30px;
+        height: 30px;
+        color: var(--preto-fonte);
+    }
+
+    .sectionHome {
+        display: grid;
+        grid-template-rows: repeat(2, 1fr);
+        grid-template-columns: 1fr;
+    }
+
+    .gridHome1 {
+        height: 100%;
+        width: 100%;
+        justify-content: center;
+    }
+
+    .titleHome {
+        width: 100%;
+        text-align: center;
+        height: 10vh;
+    }
+
+    .titleHome h1 {
+        font-weight: 900;
+        font-size: clamp(25px, 4vw, 60px);
+    }
+
+    .pHome {
+        width: 100%;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .pHome p {
+        font-size: clamp(16px, 2vw, 30px);
+        width: 80%;
+
+    }
+
+    .btnHome {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .fundoHome img {
+        max-width: 50%;
+        min-width: 300px;
+    }
+
+    .cards {
+        width: 85%;
+        min-height: 31vh;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        row-gap: 20px;
+        padding-bottom: 20px;
+    }
+
+    .card {
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+    }
+
+    .imagem-card {
+        position: relative;
+        width: 65%;
+        min-width: 235px;
+        display: flex;
+        justify-content: center;
+    }
+
+}
+
+@media (max-width: 500px) {
+    nav img {
+        width: 70%;
+    }
+
+    .btnHome a {
+        padding: 12px 45px 12px 45px;
+        border-radius: 50px;
+        text-decoration: none;
+    }
+
+     .cards {
+        width: 90%;
+        min-height: 31vh;
+        display: grid;
+        grid-template-columns: 1fr;
+        row-gap: 20px;
+    }
+
+    .menu {
+        width: 60%;
+    }
+
+    .telefone-menu {
+        font-size: 16px;
+    }
+}
